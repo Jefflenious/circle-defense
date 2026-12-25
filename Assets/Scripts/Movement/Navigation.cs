@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public static class Navigation
+public static class Nav
 {
     public static float GetSteerDirection(float currentRotation, Vector2 destination)
     {

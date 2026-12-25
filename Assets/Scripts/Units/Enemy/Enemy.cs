@@ -23,6 +23,8 @@ public class Enemy : Unit
 
     private void MoveTowardsTarget()
     {
-        Vector2 targetPosition = target.Position;
+        Vector2 distanceToTarget = (Vector2)transform.position - target.Position;
+        float horizontalInput = Nav.GetSteerDirection(transform.rotation.eulerAngles.z, distanceToTarget);
+        Move(new Vector2(horizontalInput, 1));
     }
 }
