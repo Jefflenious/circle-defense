@@ -4,7 +4,7 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] private GameObject projectilePrefab;
-    [SerializeField, Range(0f, 200f)] private float fireRatePerSecond;
+    [SerializeField, Range(0.1f, 200f)] private float fireRatePerSecond = 1f;
 
     private Transform _owner;
     private float _fireTimer;

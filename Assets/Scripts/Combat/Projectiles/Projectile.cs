@@ -10,7 +10,7 @@ public class Projectile : MonoBehaviour
     private Vector2 _direction;
     void Start()
     {
-        _move = new Movement(transform, moveSpeed, 0);
+        _move = new LinearMovement(transform, moveSpeed, 0);
         _direction = new Vector2(0, 1);
     }
     

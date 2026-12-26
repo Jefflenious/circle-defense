@@ -61,7 +61,7 @@ GameObject:
   - component: {fileID: -8435909176213341053}
   m_Layer: 6
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -230,7 +230,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 1
   rotationSpeed: 360
-  health: 2
+  startingHealth: 0
+  _health:
+    maxHealth: 0
+    currentHealth: 0
   weapon: {fileID: 67717160772424001}
 --- !u!50 &-8435909176213341053
 Rigidbody2D:
