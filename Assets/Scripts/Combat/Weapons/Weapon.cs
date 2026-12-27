@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    [SerializeField] private WeaponProperties _weaponProperties;
+    [SerializeField] private WeaponSO weaponTemplate;
+    [SerializeField] private WeaponProperties weaponProperties;
 
     private Transform _owner;
     private float _fireTimer;
@@ -14,9 +15,15 @@ public class Weapon : MonoBehaviour
         _owner = owner;
     }
 
+    private void Awake()
+    {
+        if (weaponTemplate != null)
+           weaponProperties = weaponTemplate.Resolve();
+    }
+
     private void Start()
     {
-        _fireTimer += 1 / _weaponProperties.fireRatePerSecond;
+        _fireTimer += 1 / weaponProperties.FireRatePerSecond;
     }
 
     public void HoldTrigger() => _isTriggerHeld = true;
@@ -34,7 +41,7 @@ public class Weapon : MonoBehaviour
         else if (_isTriggerHeld && _fireTimer <= 0f)
         {
             FireWeapon();
-            _fireTimer += 1 / _weaponProperties.fireRatePerSecond;
+            _fireTimer += 1 / weaponProperties.FireRatePerSecond;
         }
     }
 
@@ -45,6 +52,6 @@ public class Weapon : MonoBehaviour
 
     private void FireWeapon()
     {
-        Instantiate(_weaponProperties.projectilePrefab, transform.position, transform.rotation);
+        Instantiate(weaponProperties.ProjectilePrefab, transform.position, transform.rotation);
     }
 }

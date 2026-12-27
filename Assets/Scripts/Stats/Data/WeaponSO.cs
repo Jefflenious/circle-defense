@@ -9,5 +9,5 @@ public class WeaponSO : ScriptableObject
     public float FireRate => fireRate;
     public ProjectileSO ProjectileTemplate => projectileTemplate;
     
-    public void Resolve() => new WeaponProperties(this);
+    public WeaponProperties Resolve() => new WeaponProperties(this);
 }

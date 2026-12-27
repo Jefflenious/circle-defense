@@ -3,16 +3,16 @@ using UnityEngine;
 [System.Serializable]
 public class WeaponProperties
 {
-    public WeaponSO Template { get; }
-    public ProjectileSO projectileTemplate { get; }
-    [Range(0.1f, 20f)] public float fireRatePerSecond { get; }
+    [field: SerializeField] public WeaponSO Template { get; private set; }
+    [field: SerializeField] public ProjectileSO ProjectileTemplate { get; private set; }
+    [field: SerializeField] public float FireRatePerSecond { get; private set; }
 
-    public GameObject projectilePrefab => projectileTemplate.Prefab;
+    public GameObject ProjectilePrefab => ProjectileTemplate.Prefab;
     
     public WeaponProperties(WeaponSO source)
     {
         Template = source;
-        projectileTemplate = source.ProjectileTemplate;
-        fireRatePerSecond = source.FireRate;
+        ProjectileTemplate = source.ProjectileTemplate;
+        FireRatePerSecond = source.FireRate;
     }
 }
