@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     {
         if (Instance == this)
             Instance = null;
+        
+        Bus<MovementInputEvent>.OnEvent -= MovePlayer;
     }
     #endregion
     
