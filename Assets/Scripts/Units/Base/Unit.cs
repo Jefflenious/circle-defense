@@ -8,6 +8,8 @@ public abstract class Unit : MonoBehaviour, IDamagable
     
     protected Movement Movement;
 
+    public float MaxRotationSpeed => unitProps.MaxRotationSpeed;
+    
     protected virtual void Awake()
     {
         if (unitTemplate != null)
