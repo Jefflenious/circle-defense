@@ -12,6 +12,11 @@ public class Projectile : MonoBehaviour
         _move = new LinearMovement(transform, _properties.moveSpeed, 0);
         _direction = new Vector2(0, 1);
     }
+
+    public void Init(ProjectileSO source)
+    {
+        _properties = source.Resolve();
+    }
     
     void Update()
     {
