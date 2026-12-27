@@ -7,7 +7,7 @@ public class WeaponProperties
     [field: SerializeField] public ProjectileSO ProjectileTemplate { get; private set; }
     [field: SerializeField] public float FireRatePerSecond { get; private set; }
 
-    public GameObject ProjectilePrefab => ProjectileTemplate.Prefab;
+    public Projectile ProjectilePrefab => ProjectileTemplate.Prefab;
     
     public WeaponProperties(WeaponSO source)
     {

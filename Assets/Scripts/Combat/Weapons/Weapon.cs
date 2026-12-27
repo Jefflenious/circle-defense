@@ -52,7 +52,7 @@ public class Weapon : MonoBehaviour
 
     private void FireWeapon()
     {
-        GameObject spawnedProjectile = Instantiate(weaponProperties.ProjectilePrefab, transform.position, transform.rotation);
-        spawnedProjectile.GetComponent<Projectile>().Init(weaponProperties.ProjectileTemplate);
+        Projectile spawnedProjectile = Instantiate(weaponProperties.ProjectilePrefab, transform.position, transform.rotation);
+        spawnedProjectile.Init(weaponProperties.ProjectileTemplate);
     }
 }

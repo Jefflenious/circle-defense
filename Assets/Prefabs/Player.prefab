@@ -44,8 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed275812b7429ed4bb82d074e0e4eec9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  projectilePrefab: {fileID: 665229085784252165, guid: 94bc1a69d12b2d3498dfc2cfa7c39b64, type: 3}
-  fireRatePerSecond: 0
+  weaponTemplate: {fileID: 0}
+  weaponProperties:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &7495641219011328675
 GameObject:
   m_ObjectHideFlags: 0
@@ -228,13 +234,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b57c04977ac9014fba4aa46e973ba5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  moveSpeed: 1
-  rotationSpeed: 360
-  startingHealth: 0
-  _health:
-    maxHealth: 0
-    currentHealth: 0
+  unitTemplate: {fileID: 11400000, guid: 2f4a228fab271b74380f53c78e12b4ac, type: 2}
+  unitProps:
+    rid: -2
   weapon: {fileID: 67717160772424001}
+  _orbit: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!50 &-8435909176213341053
 Rigidbody2D:
   serializedVersion: 5

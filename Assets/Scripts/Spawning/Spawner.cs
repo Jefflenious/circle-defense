@@ -29,7 +29,7 @@ public class Spawner : MonoBehaviour
 
     void SpawnEnemy()
     {
-        GameObject spawnedEnemy = Instantiate(enemy.Prefab, transform.position, Quaternion.identity);
-        spawnedEnemy.GetComponent<Enemy>().Init(enemy);
+        Unit spawnedEnemy = Instantiate(enemy.Prefab, transform.position, Quaternion.identity);
+        spawnedEnemy.Init(enemy);
     }
 }
