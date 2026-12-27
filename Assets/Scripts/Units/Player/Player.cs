@@ -14,17 +14,9 @@ public class Player : Unit
         weapon.Init(transform);
         weapon.HoldTrigger();
     }
-    
-    private void Update()
+
+    public void PushMoveInput(Vector2 input)
     {
-        Vector2 input = new Vector2(
-            (Keyboard.current.dKey.isPressed ? 1 : 0) -
-            (Keyboard.current.aKey.isPressed ? 1 : 0),
-
-            (Keyboard.current.wKey.isPressed ? 1 : 0) -
-            (Keyboard.current.sKey.isPressed ? 1 : 0)
-        );
-
         Move(input);
     }
 }

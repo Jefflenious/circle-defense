@@ -28,10 +28,17 @@ public class GameManager : MonoBehaviour
     public void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
+        Bus<MovementInputEvent>.OnEvent += MovePlayer;
     }
 
     public static Transform GetPlayer()
     {
         return Instance.player;
+    }
+
+    private void MovePlayer(MovementInputEvent inputEvent)
+    {
+        Player p1 = player.GetComponent<Player>();
+        p1.PushMoveInput(inputEvent.movementInput);
     }
 }
