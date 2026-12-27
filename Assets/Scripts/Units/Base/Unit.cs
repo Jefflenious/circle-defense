@@ -6,7 +6,7 @@ public abstract class Unit : MonoBehaviour, IDamagable
     [SerializeField] protected UnitSO unitTemplate;
     [SerializeReference] protected UnitProperties unitProps;
     
-    protected Movement _movement;
+    protected Movement Movement;
 
     protected virtual void Awake()
     {
@@ -27,7 +27,7 @@ public abstract class Unit : MonoBehaviour, IDamagable
 
     protected void Move(Vector2 direction)
     {
-        _movement.Move(direction);
+        Movement.Move(direction);
     }
 
     public void TakeDamage(float amount)

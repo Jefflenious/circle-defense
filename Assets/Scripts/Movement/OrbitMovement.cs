@@ -3,7 +3,7 @@ using UnityEngine;
 public class OrbitMovement : Movement
 {
     private readonly Orbit _orbit;
-    private float orbitAngleRadians;
+    private float _orbitAngleRadians;
     
     public OrbitMovement(Transform owner, Orbit orbit, float speed, float rotationRate)
         : base(owner, speed, rotationRate)
@@ -11,7 +11,7 @@ public class OrbitMovement : Movement
         _orbit = orbit;
         
         Vector2 offsetFromCenter = (Vector2)_owner.position - orbit.Center;
-        orbitAngleRadians = Mathf.Atan2(offsetFromCenter.y, offsetFromCenter.x);
+        _orbitAngleRadians = Mathf.Atan2(offsetFromCenter.y, offsetFromCenter.x);
     }
 
     public override void Move(Vector2 value)
@@ -27,14 +27,14 @@ public class OrbitMovement : Movement
 
     private void OrbitalMovement(float value)
     {
-        Vector2 orbitTangent = new Vector2(-Mathf.Sin(orbitAngleRadians), Mathf.Cos(orbitAngleRadians));
+        Vector2 orbitTangent = new Vector2(-Mathf.Sin(_orbitAngleRadians), Mathf.Cos(_orbitAngleRadians));
         
         float alignment = Vector2.Dot(_owner.right, orbitTangent);
         
         float distanceThisFrame = alignment * value * Time.deltaTime * _speed;
-        orbitAngleRadians += distanceThisFrame / _orbit.Radius;
+        _orbitAngleRadians += distanceThisFrame / _orbit.Radius;
         
-        Vector2 directionFromCenter = new Vector2(Mathf.Cos(orbitAngleRadians), Mathf.Sin(orbitAngleRadians));
+        Vector2 directionFromCenter = new Vector2(Mathf.Cos(_orbitAngleRadians), Mathf.Sin(_orbitAngleRadians));
         _owner.position = _orbit.Center + directionFromCenter * _orbit.Radius;
     }
 }

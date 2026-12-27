@@ -5,12 +5,12 @@ using UnityEngine.InputSystem;
 public class Player : Unit
 {
     [SerializeField] private Weapon weapon;
-    [SerializeField] private Orbit _orbit;
+    [SerializeField] private Orbit orbit;
     
     protected override void Start()
     {
         base.Start();
-        _movement = new OrbitMovement(transform, _orbit, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
+        Movement = new OrbitMovement(transform, orbit, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
         weapon.Init(transform);
         weapon.HoldTrigger();
     }

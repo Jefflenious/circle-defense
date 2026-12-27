@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class Enemy : Unit
 {
-    private Target target;
+    private Target _target;
     private Vector2 _movementPrompt;
 
     protected override void Start()
     {
         base.Start();
-        _movement = new LinearMovement(transform, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
+        Movement = new LinearMovement(transform, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
         AssignPlayerTarget();
     }
     
@@ -19,12 +19,12 @@ public class Enemy : Unit
 
     private void AssignPlayerTarget()
     {
-        target = new Target(GameManager.GetPlayer());
+        _target = new Target(GameManager.GetPlayer());
     }
 
     private void MoveTowardsTarget()
     {
-        Vector2 distanceToTarget = (Vector2)transform.position - target.Position;
+        Vector2 distanceToTarget = (Vector2)transform.position - _target.Position;
         float horizontalInput = Nav.GetSteerDirection(transform.rotation.eulerAngles.z, distanceToTarget);
         Move(new Vector2(horizontalInput, 1));
     }
