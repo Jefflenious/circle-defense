@@ -10,7 +10,7 @@ public class Player : Unit
     protected override void Start()
     {
         base.Start();
-        _movement = new OrbitMovement(transform, _orbit, _unitProps.MaxMoveSpeed, _unitProps.MaxRotationSpeed);
+        _movement = new OrbitMovement(transform, _orbit, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
         weapon.Init(transform);
         weapon.HoldTrigger();
     }

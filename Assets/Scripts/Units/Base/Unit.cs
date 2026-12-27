@@ -3,13 +3,20 @@ using UnityEngine;
 
 public abstract class Unit : MonoBehaviour, IDamagable
 {
-    [SerializeField] protected UnitProperties _unitProps;
+    [SerializeField] protected UnitSO unitTemplate;
+    [SerializeReference] protected UnitProperties unitProps;
     
     protected Movement _movement;
+
+    protected virtual void Awake()
+    {
+        if (unitTemplate != null)
+            unitProps = unitTemplate.Resolve();
+    }
     
     protected virtual void Start()
     {
-        _unitProps.Health.HealthDepleted += Die;
+        unitProps.Health.HealthDepleted += Die;
     }
 
     protected void Move(Vector2 direction)
@@ -19,7 +26,7 @@ public abstract class Unit : MonoBehaviour, IDamagable
 
     public void TakeDamage(float amount)
     {
-        _unitProps.Health.ChangeHealth(-amount);
+        unitProps.Health.ChangeHealth(-amount);
     }
 
     private void Die()
@@ -29,6 +36,6 @@ public abstract class Unit : MonoBehaviour, IDamagable
 
     private void OnDestroy()
     {
-        _unitProps.Health.HealthDepleted -= Die;
+        unitProps.Health.HealthDepleted -= Die;
     }
 }

@@ -8,7 +8,7 @@ public class Enemy : Unit
     protected override void Start()
     {
         base.Start();
-        _movement = new LinearMovement(transform, _unitProps.MaxMoveSpeed, _unitProps.MaxRotationSpeed);
+        _movement = new LinearMovement(transform, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
         AssignPlayerTarget();
     }
     

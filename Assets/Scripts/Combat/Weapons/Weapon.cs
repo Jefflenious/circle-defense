@@ -4,7 +4,7 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] private WeaponSO weaponTemplate;
-    [SerializeField] private WeaponProperties weaponProperties;
+    [SerializeReference] private WeaponProperties weaponProperties;
 
     private Transform _owner;
     private float _fireTimer;

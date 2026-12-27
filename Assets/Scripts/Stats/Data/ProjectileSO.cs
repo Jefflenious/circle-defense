@@ -11,5 +11,5 @@ public class ProjectileSO : ScriptableObject
     public float Damage => projectileDamage;
     public GameObject Prefab => projectilePrefab;
 
-    public void Resolve() => new ProjectileProperties(this);
+    public ProjectileProperties Resolve() => new ProjectileProperties(this);
 }
