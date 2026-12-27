@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    [SerializeField] private GameObject projectilePrefab;
-    [SerializeField, Range(0.1f, 200f)] private float fireRatePerSecond = 1f;
+    [SerializeField] private WeaponProperties _weaponProperties;
 
     private Transform _owner;
     private float _fireTimer;
@@ -17,7 +16,7 @@ public class Weapon : MonoBehaviour
 
     private void Start()
     {
-        _fireTimer += 1 / fireRatePerSecond;
+        _fireTimer += 1 / _weaponProperties.fireRatePerSecond;
     }
 
     public void HoldTrigger() => _isTriggerHeld = true;
@@ -35,7 +34,7 @@ public class Weapon : MonoBehaviour
         else if (_isTriggerHeld && _fireTimer <= 0f)
         {
             FireWeapon();
-            _fireTimer += 1 / fireRatePerSecond;
+            _fireTimer += 1 / _weaponProperties.fireRatePerSecond;
         }
     }
 
@@ -46,6 +45,6 @@ public class Weapon : MonoBehaviour
 
     private void FireWeapon()
     {
-        Instantiate(projectilePrefab, transform.position, transform.rotation);
+        Instantiate(_weaponProperties.projectilePrefab, transform.position, transform.rotation);
     }
 }

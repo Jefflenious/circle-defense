@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "UnitSO", menuName = "Scriptable Objects/UnitSO")]
+[CreateAssetMenu(fileName = "BaseUnit", menuName = "Units")]
 public class UnitSO : ScriptableObject
 {
     [SerializeField, Range(0.1f, 10f)] private float maxMoveSpeed;
