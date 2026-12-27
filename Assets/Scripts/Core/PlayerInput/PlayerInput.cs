@@ -23,6 +23,9 @@ public class PlayerInput : MonoBehaviour
 
     private void ReadMouseCursor()
     {
+        if (_player == null)
+            return;
+        
         Vector2 mousePosition = _cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Vector2 directionToMouse = mousePosition - (Vector2)_player.position;
 

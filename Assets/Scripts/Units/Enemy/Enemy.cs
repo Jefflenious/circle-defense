@@ -28,4 +28,13 @@ public class Enemy : Unit
         float horizontalInput = Nav.GetSteerDirection(transform.rotation.eulerAngles.z, distanceToTarget);
         Move(new Vector2(horizontalInput, 1));
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.TryGetComponent(out IDamagable target))
+        {
+            target.TakeDamage(1);
+            Destroy(gameObject);
+        }
+    }
 }
