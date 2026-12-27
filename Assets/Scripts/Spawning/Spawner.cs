@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private UnitSO enemy;
     [SerializeField] private float spawnDelay;
     [SerializeField] private float enemyCap;
 
@@ -29,6 +29,7 @@ public class Spawner : MonoBehaviour
 
     void SpawnEnemy()
     {
-        Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+        GameObject spawnedEnemy = Instantiate(enemy.Prefab, transform.position, Quaternion.identity);
+        spawnedEnemy.GetComponent<Enemy>().Init(enemy);
     }
 }

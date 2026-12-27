@@ -13,6 +13,12 @@ public abstract class Unit : MonoBehaviour, IDamagable
         if (unitTemplate != null)
             unitProps = unitTemplate.Resolve();
     }
+
+    public void Init(UnitSO source)
+    {
+        unitProps = source.Resolve();
+        unitTemplate = source;
+    }
     
     protected virtual void Start()
     {
