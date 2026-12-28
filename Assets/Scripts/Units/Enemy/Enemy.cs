@@ -19,12 +19,13 @@ public class Enemy : Unit
 
     private void AssignPlayerTarget()
     {
-        _target = new Target(GameManager.GetPlayer());
+        Transform target = GameManager.GetBase();
+        _target = new Target(target);
     }
 
     private void MoveTowardsTarget()
     {
-        Vector2 distanceToTarget = (Vector2)transform.position - _target.Position;
+        Vector2 distanceToTarget = _target.Position - (Vector2)transform.position;
         float horizontalInput = Nav.GetSteerDirection(transform.rotation.eulerAngles.z, distanceToTarget);
         Move(new Vector2(horizontalInput, 1));
     }

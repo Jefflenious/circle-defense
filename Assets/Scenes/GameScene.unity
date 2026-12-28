@@ -256,6 +256,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 67717160772424001, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
+      propertyPath: weaponTemplate
+      value: 
+      objectReference: {fileID: 11400000, guid: ba21c19857614554193696371f95cb52, type: 2}
+    - target: {fileID: 67717160772424001, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
       propertyPath: fireRatePerSecond
       value: 1
       objectReference: {fileID: 0}
@@ -267,6 +271,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8080317758391661285, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
+      propertyPath: orbit
+      value: 
+      objectReference: {fileID: 314414956}
     - target: {fileID: 8080317758391661285, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
       propertyPath: _orbit
       value: 
@@ -432,6 +440,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5497588487473095601, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
+      propertyPath: enemy
+      value: 
+      objectReference: {fileID: 11400000, guid: fee9a1141e194364e96347a0ffc78a38, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

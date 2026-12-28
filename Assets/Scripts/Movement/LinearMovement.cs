@@ -20,6 +20,6 @@ public class LinearMovement : Movement
 
     private void RotationalMovement(float value)
     {
-        _owner.Rotate(Vector3.forward * -value * _rotationRate * Time.deltaTime);
+        _owner.Rotate(Vector3.forward * value * _rotationRate * Time.deltaTime);
     }
 }

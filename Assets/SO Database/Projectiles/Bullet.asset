@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 814ae8a356529704ab00821d9d7e6fbe, type: 3}
   m_Name: Bullet
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSO
-  projectileSpeed: 0
-  projectileDamage: 0
-  projectilePrefab: {fileID: 0}
+  projectileSpeed: 5
+  projectileDamage: 1
+  projectilePrefab: {fileID: 5631979496168227705, guid: 94bc1a69d12b2d3498dfc2cfa7c39b64, type: 3}

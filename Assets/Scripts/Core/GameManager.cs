@@ -24,23 +24,28 @@ public class GameManager : MonoBehaviour
         Bus<MovementInputEvent>.OnEvent -= MovePlayer;
     }
     #endregion
-    
-    [SerializeField] private Transform player;
 
+    public LevelInstance level;
+    private Player _p1;
+    
     public void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").transform;
         Bus<MovementInputEvent>.OnEvent += MovePlayer;
+        _p1 = GetPlayer().GetComponent<Player>();
     }
 
     public static Transform GetPlayer()
     {
-        return Instance.player;
+        return Instance.level.GetPlayer();
+    }
+    
+    public static Transform GetBase()
+    {
+        return Instance.level.GetBase();
     }
 
     private void MovePlayer(MovementInputEvent inputEvent)
     {
-        Player p1 = player.GetComponent<Player>();
-        p1.PushMoveInput(inputEvent.movementInput);
+        _p1.PushMoveInput(inputEvent.movementInput);
     }
 }

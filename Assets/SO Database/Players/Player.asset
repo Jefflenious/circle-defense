@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80d9b1d7fdb486e48be8efe10d22779c, type: 3}
   m_Name: Player
   m_EditorClassIdentifier: Assembly-CSharp::UnitSO
-  maxMoveSpeed: 1
+  maxMoveSpeed: 1.2
   maxRotationSpeed: 360
   maxHealth: 5
+  prefab: {fileID: 8080317758391661285, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
