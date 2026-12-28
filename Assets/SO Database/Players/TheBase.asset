@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitSO
   maxMoveSpeed: 0.1
   maxRotationSpeed: 0.1
-  maxHealth: 0
-  prefab: {fileID: 0}
+  maxHealth: 50
+  prefab: {fileID: 6532682876492071590, guid: 2893ff1c56e1c7248a4d92d9eda74623, type: 3}

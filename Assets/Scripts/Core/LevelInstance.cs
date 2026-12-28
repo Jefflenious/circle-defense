@@ -2,9 +2,21 @@ using UnityEngine;
 
 public class LevelInstance : MonoBehaviour
 {
-    [SerializeField] private Transform _player;
-    [SerializeField] private Transform _base;
+    [Header("Settings")] [SerializeField] 
+    private WorldSO worldSettings;
+    
+    [Header("Pre-existing Components")]
+    [SerializeField] private Transform player;
+    [SerializeField] private Transform theBase;
 
-    public Transform GetPlayer() => _player;
-    public Transform GetBase() => _base;
+    private World _world;
+
+    public Transform GetPlayer() => player;
+    public Transform GetBase() => theBase;
+    public World GetWorld() => _world;
+
+    void Start()
+    {
+        _world = new World(worldSettings);
+    }
 }
