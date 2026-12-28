@@ -7,6 +7,13 @@ public class Projectile : MonoBehaviour
 
     private Movement _move;
     private Vector2 _direction;
+    private Rect _bounds;
+
+    void Awake()
+    {
+        _bounds = GameManager.Instance.level.GetWorld().GameBoundaries;
+    }
+    
     void Start()
     {
         _move = new LinearMovement(transform, _properties.moveSpeed, 0);
@@ -21,6 +28,17 @@ public class Projectile : MonoBehaviour
     void Update()
     {
         _move.Move(_direction);
+        
+        if (IsOutOfBounds())
+            DestroyProjectile();
+    }
+
+    private bool IsOutOfBounds()
+    {
+        if (!_bounds.Contains(transform.position))
+            return true;
+        else
+            return false;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -28,7 +46,13 @@ public class Projectile : MonoBehaviour
         if (collision.gameObject.TryGetComponent(out IDamagable target))
         {
             target.TakeDamage(_properties.damage);
-            Destroy(gameObject);
+            DestroyProjectile();
         }
     }
+
+    private void DestroyProjectile()
+    {
+        Destroy(gameObject);
+    }
+    
 }
