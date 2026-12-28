@@ -35,7 +35,7 @@ public class Enemy : Unit
         if (collision.gameObject.TryGetComponent(out IDamagable target))
         {
             target.TakeDamage(1);
-            Destroy(gameObject);
+            Die();
         }
     }
 }

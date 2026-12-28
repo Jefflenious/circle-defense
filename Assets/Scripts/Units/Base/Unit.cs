@@ -37,7 +37,7 @@ public abstract class Unit : MonoBehaviour, IDamagable
         unitProps.Health.ChangeHealth(-amount);
     }
 
-    private void Die()
+    protected void Die()
     {
         Destroy(gameObject);
     }

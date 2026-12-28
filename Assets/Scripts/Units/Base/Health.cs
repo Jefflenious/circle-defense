@@ -21,6 +21,9 @@ public class Health
     
     public void ChangeHealth(float amount)
     {
+        if (currentHealth == 0)
+            return;
+        
         if (amount + currentHealth > maxHealth)
             currentHealth = maxHealth;
         else if (amount + currentHealth <= 0f)
