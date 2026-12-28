@@ -8,6 +8,7 @@ public class LevelInstance : MonoBehaviour
     [Header("Pre-existing Components")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform theBase;
+    [SerializeField] private WaveController waveController;
 
     private World _world;
 
@@ -18,5 +19,6 @@ public class LevelInstance : MonoBehaviour
     void Start()
     {
         _world = new World(worldSettings);
+        waveController.Init(_world);
     }
 }

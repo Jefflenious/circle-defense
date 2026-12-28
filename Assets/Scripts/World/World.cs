@@ -1,11 +1,14 @@
+using System;
 using UnityEngine;
 
+[System.Serializable]
 public class World
 {
-    private WorldSO _worldSettings;
-    private Rect _worldArea;
-    private Rect _gameBoundaries;
-    private SpawnArea _spawnArea;
+    [field: SerializeField] private WorldSO _worldSettings;
+    [field: SerializeField] private Rect _worldArea;
+    [field: SerializeField] private Rect _gameBoundaries;
+    [field: SerializeField] private SpawnArea _spawnArea;
+    
     private Camera _camera;
 
     public World(WorldSO source)

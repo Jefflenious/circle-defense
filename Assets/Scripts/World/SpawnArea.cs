@@ -1,11 +1,12 @@
 using UnityEngine;
 
+[System.Serializable]
 public struct SpawnArea
 {
-    public Rect Top;
-    public Rect Bottom;
-    public Rect Right;
-    public Rect Left;
+    [field: SerializeField] public Rect Top;
+    [field: SerializeField] public Rect Bottom;
+    [field: SerializeField] public Rect Right;
+    [field: SerializeField] public Rect Left;
 
     public SpawnArea(Rect GameArea, float thickness)
     {

@@ -175,6 +175,46 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4108217968734916514, guid: 2893ff1c56e1c7248a4d92d9eda74623, type: 3}
   m_PrefabInstance: {fileID: 5855850548525380855}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1245182379 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3458644739257194397, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
+  m_PrefabInstance: {fileID: 6927490278810307294}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1245182380 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5497588487473095601, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
+  m_PrefabInstance: {fileID: 6927490278810307294}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245182379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b32b05ea4160b4d9d08fef1666fcc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spawner
+--- !u!114 &1245182382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245182379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aa6747e0c8d76e4b929ddef75701fcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveController
+  settings: {fileID: 11400000, guid: b900e98c7548ed643b349d9817b1892d, type: 2}
+  spawner: {fileID: 1245182380}
+  world:
+    rid: -2
+  _spawnTimer: 0
+  _enemiesSpawned: 0
+  _enemyCount: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &1419181689
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,8 +286,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 840bfab19341b0e48b9c8e27868eadc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelInstance
-  _player: {fileID: 748934246}
-  _base: {fileID: 1179753930}
+  worldSettings: {fileID: 11400000, guid: 21b089832aa8c084e85fd6a4abbb3c0b, type: 2}
+  player: {fileID: 748934246}
+  theBase: {fileID: 1179753930}
+  waveController: {fileID: 1245182382}
 --- !u!1 &1986256599 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7495641219011328675, guid: 5ea6ace82c195454786ab09950867a86, type: 3}
@@ -479,7 +521,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3780546608081349750, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.93
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3780546608081349750, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
       propertyPath: m_LocalPosition.y
@@ -528,7 +570,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3458644739257194397, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1245182382}
   m_SourcePrefab: {fileID: 100100000, guid: bb29c734579bc6041a17876b2c606c4e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

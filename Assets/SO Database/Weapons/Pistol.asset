@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b2cb07b7b307074a801ac44d8ed2fbb, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
-  fireRate: 2
+  fireRate: 4
   projectileTemplate: {fileID: 11400000, guid: dbcd2b3b4d7ab424e90263c18727f7bd, type: 2}
