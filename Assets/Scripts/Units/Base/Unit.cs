@@ -9,6 +9,7 @@ public abstract class Unit : MonoBehaviour, IDamagable
     protected Movement Movement;
 
     public float MaxRotationSpeed => unitProps.MaxRotationSpeed;
+    public Health Health => unitProps.Health;
     
     protected virtual void Awake()
     {
@@ -21,11 +22,6 @@ public abstract class Unit : MonoBehaviour, IDamagable
         unitProps = source.Resolve();
         unitTemplate = source;
     }
-    
-    protected virtual void Start()
-    {
-        unitProps.Health.HealthDepleted += Die;
-    }
 
     protected void Move(Vector2 direction)
     {
@@ -37,12 +33,17 @@ public abstract class Unit : MonoBehaviour, IDamagable
         unitProps.Health.ChangeHealth(-amount);
     }
 
-    protected void Die()
+    protected virtual void Die()
     {
         Destroy(gameObject);
     }
 
-    private void OnDestroy()
+    protected virtual void Start()
+    {
+        unitProps.Health.HealthDepleted += Die;
+    }
+
+    private void OnDisable()
     {
         unitProps.Health.HealthDepleted -= Die;
     }

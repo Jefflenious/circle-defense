@@ -8,6 +8,7 @@ public class Enemy : Unit
     protected override void Start()
     {
         base.Start();
+        Bus<EnemySpawnEvent>.Raise(new EnemySpawnEvent(this));
         Movement = new LinearMovement(transform, unitProps.MaxMoveSpeed, unitProps.MaxRotationSpeed);
         AssignPlayerTarget();
     }
@@ -37,5 +38,11 @@ public class Enemy : Unit
             target.TakeDamage(1);
             Die();
         }
+    }
+
+    protected override void Die()
+    {
+        Bus<EnemyDeathEvent>.Raise(new EnemyDeathEvent(this));
+        base.Die();
     }
 }

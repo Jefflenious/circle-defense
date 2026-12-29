@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class WaveController : MonoBehaviour
 {
@@ -27,7 +29,7 @@ public class WaveController : MonoBehaviour
         if (_spawnTimer > 0)
             _spawnTimer -= Time.deltaTime;
 
-        if (_spawnTimer <= 0 && _enemiesSpawned < settings.EnemyCount)
+        if (_spawnTimer <= 0 && _enemiesSpawned < settings.EnemyCount && _enemyCount < settings.ActiveEnemyCap)
         {
             SpawnEnemy();
             _enemiesSpawned++;
@@ -51,5 +53,27 @@ public class WaveController : MonoBehaviour
             );
         
         spawner.Spawn(settings.EnemyTemplate, position, Quaternion.identity);
+    }
+
+    private void CountDeadEnemy(EnemyDeathEvent evt)
+    {
+        _enemyCount--;
+    }
+
+    private void CountSpawnedEnemy(EnemySpawnEvent evt)
+    {
+        _enemyCount++;
+    }
+
+    private void OnDisable()
+    {
+        Bus<EnemyDeathEvent>.OnEvent -= CountDeadEnemy;
+        Bus<EnemySpawnEvent>.OnEvent -= CountSpawnedEnemy;
+    }
+
+    private void OnEnable()
+    {
+        Bus<EnemyDeathEvent>.OnEvent += CountDeadEnemy;
+        Bus<EnemySpawnEvent>.OnEvent += CountSpawnedEnemy;
     }
 }

@@ -12,6 +12,7 @@ public class Health
     public event System.Action HealthChanged;
     public float Current() => currentHealth;
     public float Max() => maxHealth;
+    public float Percent() => currentHealth / maxHealth;
 
     public Health(float maxHealth)
     {

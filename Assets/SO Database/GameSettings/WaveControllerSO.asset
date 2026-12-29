@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveControllerSO
   enemyTemplate: {fileID: 11400000, guid: fee9a1141e194364e96347a0ffc78a38, type: 2}
   enemyCount: 40
-  activeEnemyCap: 10
-  spawnDelay: 1.2
-  startDelay: 5
+  activeEnemyCap: 4
+  spawnDelay: 0.2
+  startDelay: 1

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80d9b1d7fdb486e48be8efe10d22779c, type: 3}
   m_Name: Normal
   m_EditorClassIdentifier: Assembly-CSharp::UnitSO
-  maxMoveSpeed: 1
+  maxMoveSpeed: 7.8
   maxRotationSpeed: 120
   maxHealth: 2
   prefab: {fileID: 3949366144748875094, guid: 68ade4dd4384f984ebe79a3234005d5f, type: 3}
